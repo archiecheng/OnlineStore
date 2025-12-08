@@ -1,7 +1,7 @@
 class OrdersController < ApplicationController
   before_action :require_login
-  before_action :set_order, only: %i[show update admin_update admin_cancel]
-  before_action :require_admin, only: %i[admin_update admin_cancel]
+  before_action :set_order, only: %i[show update admin_update cancel]
+  before_action :require_admin, only: %i[admin_update]
 
   def index
     @orders = admin_user? ? filtered_orders : current_user.orders
@@ -43,12 +43,17 @@ class OrdersController < ApplicationController
     end
   end
 
-  # Admin: cancel order
-  def admin_cancel
-    if @order.update(status: "completed")
-      redirect_to order_path(@order), notice: "Order marked completed."
+  # Admin or owner: cancel order (if not completed/cancelled)
+  def cancel
+    unless can_cancel_order?(admin: true)
+      redirect_to order_path(@order), alert: "You cannot cancel this order."
+      return
+    end
+
+    if @order.update(status: "cancelled")
+      redirect_to order_path(@order), notice: "Order cancelled."
     else
-      redirect_to order_path(@order), alert: "Could not update order."
+      redirect_to order_path(@order), alert: "Could not cancel order."
     end
   end
 
@@ -82,5 +87,11 @@ class OrdersController < ApplicationController
       scope = scope.order(created_at: :desc)
     end
     scope
+  end
+
+  def can_cancel_order?(admin: false)
+    return false if @order.status == "completed" || @order.status == "cancelled"
+    return admin_user? if admin
+    admin_user? || @order.user == current_user
   end
 end

@@ -11,7 +11,7 @@
       <%= form_with url: orders_path, method: :get, local: true, class: "grid grid-cols-1 sm:grid-cols-3 gap-3 items-end" do %>
         <div class="space-y-1">
           <label class="text-sm font-semibold text-gray-700">Status</label>
-          <%= select_tag :status, options_for_select([["All", ""], ["Pending", "pending"], ["Placed", "placed"], ["Completed", "completed"]], params[:status]), class: "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white text-gray-800 shadow-sm" %>
+          <%= select_tag :status, options_for_select([["All", ""], ["Pending", "pending"], ["Placed", "placed"], ["Completed", "completed"], ["Cancelled", "cancelled"]], params[:status]), class: "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white text-gray-800 shadow-sm" %>
         </div>
         <div class="space-y-1">
           <label class="text-sm font-semibold text-gray-700">Sort</label>
