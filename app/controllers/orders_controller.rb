@@ -1,9 +1,10 @@
 class OrdersController < ApplicationController
   before_action :require_login
-  before_action :set_order, only: %i[show update]
+  before_action :set_order, only: %i[show update admin_update admin_cancel]
+  before_action :require_admin, only: %i[admin_update admin_cancel]
 
   def index
-    @orders = admin_user? ? Order.all : current_user.orders
+    @orders = admin_user? ? filtered_orders : current_user.orders
   end
 
   def show; end
@@ -33,6 +34,24 @@ class OrdersController < ApplicationController
     end
   end
 
+  # Admin: update status
+  def admin_update
+    if @order.update(order_params)
+      redirect_to order_path(@order), notice: "Order updated."
+    else
+      redirect_to order_path(@order), alert: "Could not update order."
+    end
+  end
+
+  # Admin: cancel order
+  def admin_cancel
+    if @order.update(status: "completed")
+      redirect_to order_path(@order), notice: "Order marked completed."
+    else
+      redirect_to order_path(@order), alert: "Could not update order."
+    end
+  end
+
   private
 
   def set_order
@@ -41,5 +60,27 @@ class OrdersController < ApplicationController
 
   def order_params
     params.require(:order).permit(:user_id, :total_price, :status)
+  end
+
+  def filtered_orders
+    scope = Order.all
+    if params[:status].present?
+      scope = scope.where(status: params[:status])
+    end
+    if params[:sort].present?
+      case params[:sort]
+      when "date_desc"
+        scope = scope.order(created_at: :desc)
+      when "date_asc"
+        scope = scope.order(created_at: :asc)
+      when "total_desc"
+        scope = scope.order(total_price: :desc)
+      when "total_asc"
+        scope = scope.order(total_price: :asc)
+      end
+    else
+      scope = scope.order(created_at: :desc)
+    end
+    scope
   end
 end
