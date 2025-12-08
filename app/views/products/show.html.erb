@@ -22,7 +22,7 @@
       <% end %>
       <% if admin_user? %>
         <%= link_to "Edit", edit_product_path(@product), class: "px-4 py-3 rounded-xl border border-gray-200 hover:border-indigo-300 text-gray-800 font-medium" %>
-        <%= link_to "Delete", @product, method: :delete, data: { confirm: "Are you sure?" }, class: "px-4 py-3 rounded-xl bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 font-medium" %>
+        <%= button_to "Delete", product_path(@product), method: :delete, data: { confirm: "Are you sure?" }, class: "px-4 py-3 rounded-xl bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 font-medium" %>
       <% end %>
     </div>
   </div>
