@@ -44,7 +44,7 @@
             <td class="px-4 py-3 text-sm text-gray-900 font-semibold">#<%= order.id %></td>
             <td class="px-4 py-3 text-sm text-gray-700"><%= order.cart_items.map { |item| item.product.name }.join(", ") %></td>
             <td class="px-4 py-3 text-sm font-semibold text-indigo-700">$<%= order.total_price %></td>
-            <td class="px-4 py-3 text-sm text-gray-600"><%= order.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td class="px-4 py-3 text-sm text-gray-600"><%= order.created_at.in_time_zone("America/Los_Angeles").strftime("%b %d, %Y %H:%M") %></td>
             <td class="px-4 py-3 text-sm">
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border border-indigo-100 bg-indigo-50 text-indigo-700"><%= order.status.to_s.titleize.presence || "Pending" %></span>
             </td>

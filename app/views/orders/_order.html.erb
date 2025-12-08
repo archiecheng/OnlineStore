@@ -2,7 +2,7 @@
   <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
     <div>
       <h1 class="text-2xl font-bold text-gray-900">Order #<%= order.id %></h1>
-      <p class="text-sm text-gray-500">Placed on <%= order.created_at.strftime("%b %d, %Y %H:%M") %></p>
+      <p class="text-sm text-gray-500">Placed on <%= order.created_at.in_time_zone("America/Los_Angeles").strftime("%b %d, %Y %H:%M") %></p>
     </div>
     <span class="px-3 py-1 rounded-full text-sm font-semibold bg-indigo-50 text-indigo-700"><%= order.status.to_s.titleize.presence || "Pending" %></span>
   </div>
