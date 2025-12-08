@@ -41,10 +41,23 @@ class ProductsController < ApplicationController
     scope =
       if params[:query].present?
         query = params[:query].downcase
-        Product.where("LOWER(name) LIKE ? OR LOWER(description) LIKE ?", "%#{query}%", "%#{query}%")
+        name_desc_scope = Product.where("LOWER(name) LIKE ? OR LOWER(description) LIKE ?", "%#{query}%", "%#{query}%")
+
+        price_value = Float(params[:query]) rescue nil
+        price_scope = price_value ? Product.where(price: price_value) : Product.none
+
+        name_desc_scope.or(price_scope)
       else
         Product.all
       end
+
+    if params[:min_price].present?
+      scope = scope.where("price >= ?", params[:min_price].to_d)
+    end
+
+    if params[:max_price].present?
+      scope = scope.where("price <= ?", params[:max_price].to_d)
+    end
 
     load_products(scope)
     render :index
