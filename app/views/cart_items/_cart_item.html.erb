@@ -7,20 +7,29 @@
     <div class="flex justify-between items-start">
       <div>
         <h3 class="text-lg font-semibold text-gray-900"><%= link_to cart_item.product.name, product_path(cart_item.product), class: "hover:text-indigo-600" %></h3>
-        <div class="mt-2 flex items-center gap-2">
-          <span class="text-sm text-gray-500">Quantity:</span>
-          <div class="inline-flex items-center rounded-lg border border-gray-200 overflow-hidden">
-            <%= button_to "-", cart_item_path(cart_item, direction: "decrement"), method: :patch, class: "px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100" %>
-            <span class="px-4 py-2 text-sm font-semibold text-gray-900 border-l border-r border-gray-200 select-none"><%= cart_item.quantity %></span>
-            <%= button_to "+", cart_item_path(cart_item, direction: "increment"), method: :patch, class: "px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100" %>
+        <% if cart_item.order_id.present? %>
+          <div class="mt-2 flex items-center gap-2">
+            <span class="text-sm text-gray-500">Quantity:</span>
+            <span class="text-sm font-semibold text-gray-900 select-none"><%= cart_item.quantity %></span>
           </div>
-        </div>
+        <% else %>
+          <div class="mt-2 flex items-center gap-2">
+            <span class="text-sm text-gray-500">Quantity:</span>
+            <div class="inline-flex items-center rounded-lg border border-gray-200 overflow-hidden">
+              <%= button_to "-", cart_item_path(cart_item, direction: "decrement"), method: :patch, class: "px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 cursor-pointer" %>
+              <span class="px-4 py-2 text-sm font-semibold text-gray-900 border-l border-r border-gray-200 select-none"><%= cart_item.quantity %></span>
+              <%= button_to "+", cart_item_path(cart_item, direction: "increment"), method: :patch, class: "px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 cursor-pointer" %>
+            </div>
+          </div>
+        <% end %>
       </div>
       <p class="text-lg font-semibold text-indigo-700 pr-2">$<%= cart_item.product.price %></p>
     </div>
     <div class="mt-auto flex justify-between items-center pt-3">
       <p class="text-sm text-gray-500">Subtotal: <span class="font-semibold text-gray-800">$<%= cart_item.product.price * cart_item.quantity %></span></p>
-      <%= button_to "Remove", cart_item_path(cart_item), method: :delete, data: { confirm: "Remove item?" }, class: "px-4 py-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-medium mr-2" %>
+      <% unless cart_item.order_id.present? %>
+        <%= button_to "Remove", cart_item_path(cart_item), method: :delete, data: { confirm: "Remove item?" }, class: "px-4 py-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-medium mr-2 cursor-pointer" %>
+      <% end %>
     </div>
   </div>
 </div>
