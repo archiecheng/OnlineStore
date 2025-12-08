@@ -78,7 +78,7 @@
             <% end %>
             <% if current_user %>
               <li><%= link_to "Profile", user_path(current_user) %></li>
-              <li><%= link_to "Order History", orders_path %></li>
+              <li><%= link_to(admin_user? ? "All Orders" : "Order History", orders_path) %></li>
               <li><%= link_to "Logout", logout_path, method: :delete %></li>
             <% else %>
               <li><%= link_to "Sign In", login_path %></li>
@@ -103,7 +103,7 @@
       <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
         <div>
           <h4 class="text-lg font-semibold mb-3">StoreApp</h4>
-          <p class="text-sm text-gray-400 leading-relaxed">Modern bookstore experience built with Ruby on Rails.</p>
+          <p class="text-sm text-gray-400 leading-relaxed whitespace-nowrap">Modern bookstore experience built with Ruby on Rails.</p>
         </div>
       </div>
       <div class="border-t border-gray-800">

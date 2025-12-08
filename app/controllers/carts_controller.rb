@@ -1,5 +1,6 @@
 class CartsController < ApplicationController
   before_action :require_login
+  before_action :disallow_admin_cart
   before_action :set_cart, only: %i[show add_product]
 
   def show
@@ -22,5 +23,9 @@ class CartsController < ApplicationController
 
   def set_cart
     @cart = current_user.cart || current_user.create_cart
+  end
+
+  def disallow_admin_cart
+    redirect_to root_path, alert: "Admins cannot use the shopping cart." if admin_user?
   end
 end

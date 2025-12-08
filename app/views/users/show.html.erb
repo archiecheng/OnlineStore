@@ -13,11 +13,16 @@
   <div class="md:col-span-2 bg-white rounded-2xl shadow-lg border border-gray-100 p-6 space-y-4">
     <h2 class="text-xl font-semibold text-gray-900">Quick actions</h2>
     <div class="flex flex-wrap gap-3">
-      <% if @user.cart %>
-        <%= link_to "View Cart", cart_path(@user.cart), class: "px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm" %>
+      <% if admin_user? %>
+        <%= link_to "All Orders", orders_path, class: "px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold shadow-sm" %>
+        <%= link_to "Manage Products", products_path, class: "px-4 py-3 rounded-xl border border-gray-200 hover:border-indigo-300 text-gray-800 font-semibold" %>
+      <% else %>
+        <% if @user.cart %>
+          <%= link_to "View Cart", cart_path(@user.cart), class: "px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm" %>
+        <% end %>
+        <%= link_to "Order History", orders_path, class: "px-4 py-3 rounded-xl border border-gray-200 hover:border-indigo-300 text-gray-800 font-semibold" %>
+        <%= link_to "Continue shopping", products_path, class: "px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold" %>
       <% end %>
-      <%= link_to "Order History", orders_path, class: "px-4 py-3 rounded-xl border border-gray-200 hover:border-indigo-300 text-gray-800 font-semibold" %>
-      <%= link_to "Continue shopping", products_path, class: "px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold" %>
     </div>
   </div>
 </div>

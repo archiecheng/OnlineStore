@@ -3,7 +3,7 @@
 <div class="space-y-4">
   <div>
     <h1 class="text-3xl font-bold text-gray-900">Orders</h1>
-    <p class="text-gray-600">History of your purchases.</p>
+    <p class="text-gray-600"><%= admin_user? ? "All customer orders." : "History of your purchases." %></p>
   </div>
 
   <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">

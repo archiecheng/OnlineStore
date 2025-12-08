@@ -1,5 +1,6 @@
 class CartItemsController < ApplicationController
   before_action :require_login
+  before_action :disallow_admin_cart
   before_action :set_cart_item, only: %i[create show edit update destroy]
 
   def show; end
@@ -9,9 +10,9 @@ class CartItemsController < ApplicationController
   def create
     @cart_item.quantity += 1
     if @cart_item.save
-      redirect_to root_path, notice: "Book was successfully added to cart."
+      redirect_back fallback_location: product_path(@cart_item.product), notice: "Product was successfully added to cart."
     else
-      redirect_to products_path, alert: "Could not add to cart."
+      redirect_back fallback_location: product_path(@cart_item.product), alert: "Could not add to cart."
     end
   end
 
@@ -55,5 +56,9 @@ class CartItemsController < ApplicationController
 
   def cart_item_params
     params.require(:cart_item).permit(:product_id, :cart_id, :order_id, :quantity)
+  end
+
+  def disallow_admin_cart
+    redirect_to root_path, alert: "Admins cannot use the shopping cart." if admin_user?
   end
 end

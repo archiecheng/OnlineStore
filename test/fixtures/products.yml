@@ -5,11 +5,9 @@ one:
   description: MyText
   image: MyString
   price: 9.99
-  stock: 1
 
 two:
   name: MyString
   description: MyText
   image: MyString
   price: 9.99
-  stock: 1

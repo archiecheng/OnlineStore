@@ -32,7 +32,21 @@
         <%= f.password_field :password, class: "w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" %>
       </div>
 
-      <%= f.submit "Create new account", class: "w-full flex justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-3 text-sm font-semibold text-white shadow-md transition" %>
+      <div class="space-y-2">
+        <span class="block text-sm font-semibold text-gray-700">Account type</span>
+        <div class="flex items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+            <%= f.radio_button :admin, false, checked: true %>
+            <span>Normal user</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+            <%= f.radio_button :admin, true %>
+            <span>Admin</span>
+          </label>
+        </div>
+      </div>
+
+      <%= f.submit "Create new account", class: "w-full flex justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-3 text-sm font-semibold text-white shadow-md transition cursor-pointer" %>
     <% end %>
   </div>
   <p class="mt-6 text-center text-sm text-gray-500">
