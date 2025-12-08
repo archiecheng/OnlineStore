@@ -42,9 +42,6 @@
         <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-gray-600">
           <%= link_to "Home", root_path, class: "hover:text-indigo-600" %>
           <%= link_to "Products", products_path, class: "hover:text-indigo-600" %>
-          <% if admin_user? %>
-            <%= link_to "Manage Products", new_product_path, class: "hover:text-indigo-600" %>
-          <% end %>
         </nav>
         <div class="flex-1"></div>
         <div class="hidden md:block w-64">
